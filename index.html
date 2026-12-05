@@ -75,6 +75,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--accent);outline:none}
 .seg{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .seg input{position:absolute;opacity:0;width:0;height:0;margin:0}
 .seg label{margin:0;flex:1;min-width:90px;text-align:center;padding:11px 8px;border:2px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500;background:var(--bg)}
+.seg.five label{min-width:48px}
 .seg input:checked+label{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600}
 .seg input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
 
@@ -107,7 +108,7 @@ footer{padding:36px 0 50px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="hero">
       <div>
         <h1>Сделаю сайт под ваше дело — быстро и без лишней воды</h1>
-        <p class="lead">Визитки, лендинги, магазины, Python-боты и скрипты. Цена зависит от сложности и срока — посчитайте сами ниже и отправьте заказ в один клик.</p>
+        <p class="lead">Визитки, лендинги, многостраничные сайты и интернет-магазины. Цена зависит от сложности и срока — посчитайте сами ниже и отправьте заказ в один клик.</p>
         <div class="btns">
           <a class="btn" href="#order">Рассчитать цену</a>
           <a class="btn alt" href="tel:+996774062793">Позвонить</a>
@@ -123,12 +124,11 @@ footer{padding:36px 0 50px;border-top:1px solid var(--line);color:var(--muted);f
       <h2>На чём пишу</h2>
       <p class="sub">Учился и пишу сам — от вёрстки до логики и автоматизации.</p>
       <ul class="stack">
-        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>Lua</li>
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li>
       </ul>
       <div class="what">
         <div><b>Сайты</b><span>Адаптивные: одинаково удобно на телефоне и на компьютере.</span></div>
-        <div><b>Python</b><span>Боты, парсеры, автоматизация рутинных задач.</span></div>
-        <div><b>Lua</b><span>Скрипты для игр и модов, например Roblox.</span></div>
+        <div><b>Дизайн под вас</b><span>Ваши цвета, ваш стиль и ваши идеи.</span></div>
       </div>
     </section>
 
@@ -142,23 +142,46 @@ footer{padding:36px 0 50px;border-top:1px solid var(--line);color:var(--muted);f
 
           <label id="lc">Сложность</label>
           <div class="seg" role="radiogroup" aria-labelledby="lc">
-            <input type="radio" name="cx" id="cx0" value="0" checked><label for="cx0">Простой</label>
-            <input type="radio" name="cx" id="cx1" value="1"><label for="cx1">Средний</label>
-            <input type="radio" name="cx" id="cx2" value="2"><label for="cx2">Сложный</label>
+            <input type="radio" name="cx" id="cx0" value="0" checked><label for="cx0">Обычный</label>
+            <input type="radio" name="cx" id="cx1" value="1"><label for="cx1">Сложный</label>
           </div>
 
-          <label id="ld">Срок</label>
-          <div class="seg" role="radiogroup" aria-labelledby="ld">
-            <input type="radio" name="dl" id="dl0" value="0"><label for="dl0">Срочно</label>
-            <input type="radio" name="dl" id="dl1" value="1" checked><label for="dl1">Обычно</label>
-            <input type="radio" name="dl" id="dl2" value="2"><label for="dl2">Не спешу</label>
+          <label id="ld">Срок: за сколько дней (от 1 до 5)</label>
+          <div class="seg five" role="radiogroup" aria-labelledby="ld">
+            <input type="radio" name="dl" id="dl0" value="0"><label for="dl0">1</label>
+            <input type="radio" name="dl" id="dl1" value="1"><label for="dl1">2</label>
+            <input type="radio" name="dl" id="dl2" value="2" checked><label for="dl2">3</label>
+            <input type="radio" name="dl" id="dl3" value="3"><label for="dl3">4</label>
+            <input type="radio" name="dl" id="dl4" value="4"><label for="dl4">5</label>
           </div>
 
           <label for="name">Ваше имя</label>
           <input id="name" autocomplete="name" placeholder="Например, Азамат">
 
-          <label for="info">Что должно быть на сайте</label>
-          <textarea id="info" placeholder="Коротко: для чего сайт, какие разделы, есть ли примеры"></textarea>
+          <label for="purpose">Для чего нужен сайт</label>
+          <input id="purpose" placeholder="Например: кафе, барбершоп, мой бизнес, портфолио">
+
+          <label for="color">Какой цвет хотите</label>
+          <input id="color" placeholder="Например: синий и белый, чёрный с золотым">
+
+          <label for="style">Какой стиль</label>
+          <select id="style">
+            <option>Современный</option>
+            <option>Минимализм (просто и чисто)</option>
+            <option>Яркий и весёлый</option>
+            <option>Строгий деловой</option>
+            <option>Тёмный, технологичный</option>
+            <option>Не знаю, предложите сами</option>
+          </select>
+
+          <label for="sections">Какие разделы нужны</label>
+          <input id="sections" placeholder="Например: главная, цены, контакты, галерея">
+
+          <label for="example">Сайты, которые нравятся (ссылки)</label>
+          <input id="example" placeholder="Можно оставить пустым">
+
+          <label for="info">Ещё пожелания</label>
+          <textarea id="info" placeholder="Всё, что считаете важным: логотип, фото, язык сайта, и т.д."></textarea>
         </div>
 
         <div class="result" aria-live="polite">
@@ -186,17 +209,14 @@ footer{padding:36px 0 50px;border-top:1px solid var(--line);color:var(--muted);f
    price — базовая цена в сомах, days — базовый срок в днях */
 var PHONE = "996774062793";
 var TYPES = [
-  {n:"Сайт-визитка (1 страница)",      price:5000,  days:3},
-  {n:"Лендинг (продающая страница)",   price:9000,  days:5},
-  {n:"Многостраничный сайт",           price:20000, days:12},
-  {n:"Интернет-магазин",               price:35000, days:20},
-  {n:"Python: бот или скрипт",         price:6000,  days:4},
-  {n:"Lua: скрипт для игры",           price:4000,  days:3}
+  {n:"Сайт-визитка (1 страница)",      price:1500,  days:3},
+  {n:"Лендинг (продающая страница)",   price:3000,  days:5},
+  {n:"Многостраничный сайт",           price:7000,  days:12},
+  {n:"Интернет-магазин",               price:12000, days:20}
 ];
-var CX_PRICE = [1, 1.5, 2.2];   /* простой / средний / сложный */
-var CX_DAYS  = [1, 1.5, 2];
-var DL_PRICE = [1.4, 1, 0.9];   /* срочно / обычно / не спешу */
-var DL_DAYS  = [0.5, 1, 1.6];
+var CX_PRICE = [1, 2];   /* обычный / сложный */
+var CX_DAYS  = [1, 2];
+var DL_PRICE = [1.6, 1.4, 1.2, 1.1, 1];   /* срок 1, 2, 3, 4, 5 дней: чем быстрее, тем дороже */
 
 var $ = function(id){ return document.getElementById(id); };
 var sel = $("type");
@@ -209,21 +229,26 @@ function money(n){ return n.toLocaleString("ru-RU").replace(/\u00a0/g," "); }
 var current = {};
 function calc(){
   var t = TYPES[+sel.value], cx = val("cx"), dl = val("dl");
-  var p = fmt(t.price * CX_PRICE[cx] * DL_PRICE[dl]);
-  var d = Math.max(1, Math.round(t.days * CX_DAYS[cx] * DL_DAYS[dl]));
-  var d2 = d + Math.max(1, Math.round(d * 0.3));
+  var p = Math.max(1500, fmt(t.price * CX_PRICE[cx] * DL_PRICE[dl]));
+  var d = dl + 1;
   $("price").textContent = "от " + money(p) + " сом";
-  $("days").textContent = d + "–" + d2 + " " + (d2 % 10 === 1 && d2 !== 11 ? "день" : (d2 % 10 >= 2 && d2 % 10 <= 4 && (d2 < 12 || d2 > 14) ? "дня" : "дней"));
-  var lv = ["простой","средний","сложный"][cx], tm = ["срочно","обычно","не спешу"][dl];
-  current = {p:p, d:d+"–"+d2+" дн.", t:t.n, lv:lv, tm:tm};
+  $("days").textContent = d + " " + (d === 1 ? "день" : (d < 5 ? "дня" : "дней"));
+  var lv = ["обычный","сложный"][cx], tm = (dl + 1) + " дн.";
+  current = {p:p, d:d+" дн.", t:t.n, lv:lv, tm:tm};
   update();
 }
 function message(){
-  var nm = $("name").value.trim(), info = $("info").value.trim();
+  var g = function(id){ return $(id).value.trim(); };
+  var nm = g("name");
   return "Здравствуйте! Хочу заказать: " + current.t + "." +
     "\nСложность: " + current.lv + ", срок: " + current.tm + "." +
-    "\nПримерно: от " + money(current.p) + " сом, " + current.d +
-    (info ? "\nЧто нужно: " + info : "") +
+    "\nПримерно: от " + money(current.p) + " сом" +
+    (g("purpose") ? "\nДля чего сайт: " + g("purpose") : "") +
+    (g("color") ? "\nЦвет: " + g("color") : "") +
+    "\nСтиль: " + $("style").value +
+    (g("sections") ? "\nРазделы: " + g("sections") : "") +
+    (g("example") ? "\nНравятся сайты: " + g("example") : "") +
+    (g("info") ? "\nПожелания: " + g("info") : "") +
     (nm ? "\nМеня зовут " + nm + "." : "");
 }
 function update(){
